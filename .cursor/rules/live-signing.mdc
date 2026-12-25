@@ -1,0 +1,12 @@
+---
+description: Guardrails for live signing, seeds, and arming
+alwaysApply: true
+---
+
+# Live signing and secrets
+
+- Read `.cursor/skills/live-engine/SKILL.md` before editing signing, memos, live arm, refunds, or stuck-swap handling.
+- Never print, log, commit, or return `THOR_MNEMONIC` or `API_BEARER_KEY`.
+- Default mode is paper. Live routes must refuse to sign unless live is explicitly armed.
+- One signed deposit at a time. Memo is `=:ASSET:thor1...:MINOUT/1/1` with no affiliate.
+- Do not add a withdraw path, arbitrary memo field, or XMR L1 send.

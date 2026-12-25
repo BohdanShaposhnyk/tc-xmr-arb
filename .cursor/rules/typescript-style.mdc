@@ -1,0 +1,21 @@
+---
+description: TypeScript style for the XMR bot
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# TypeScript style
+
+- Use immutable data. Return new objects; do not mutate inputs.
+- Keep functions small and explicit. Prefer named helpers over nested ternaries.
+- Represent token amounts as decimal or base-unit strings from `@xmr-bot/protocol`, not JS floats.
+- Parse unknown I/O with Zod 4 schemas. Do not trust THORNode or Binance payloads.
+- Side effects belong in adapters. Strategy and protocol stay pure.
+
+```ts
+// BAD
+inventory.rune = nextRune;
+
+// GOOD
+const nextInventory = { ...inventory, rune: nextRune };
+```

@@ -1,0 +1,28 @@
+{
+  "name": "@xmr-bot/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/type-provider-zod": "1.0.4",
+    "@xmr-bot/engine-live": "workspace:*",
+    "@xmr-bot/engine-paper": "workspace:*",
+    "@xmr-bot/protocol": "workspace:*",
+    "@xmr-bot/strategy": "workspace:*",
+    "@xmr-bot/thorchain": "workspace:*",
+    "@xmr-bot/venues": "workspace:*",
+    "fastify": "5.12.10",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16"
+  }
+}

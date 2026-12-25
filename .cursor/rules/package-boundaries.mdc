@@ -1,0 +1,22 @@
+---
+description: Enforce monorepo package boundaries for the XMR bot
+alwaysApply: true
+---
+
+# Package boundaries
+
+- `packages/protocol` is the only shared contract. API and dashboard import Zod schemas from it. Protocol must not import apps or engines.
+- `packages/strategy` is pure. No HTTP, SQLite, CosmJS, clock, or env reads.
+- `packages/thorchain` and `packages/venues` are adapters. They may do I/O. They must not decide trades.
+- `packages/engine-paper` and `packages/engine-live` apply the same strategy rules. Paper never reads or writes the live wallet.
+- `apps/dashboard` talks only to `apps/api`. It must not call THORNode, Binance, or SQLite.
+- `apps/api` owns SQLite, auth, and the in-process bot loop.
+- Do not add Effect, fp-ts, or a new package without a spec reason.
+
+```ts
+// BAD: strategy fetching a quote
+const quote = await fetch(`${thornode}/thorchain/quote/swap?...`);
+
+// GOOD: engine passes an already-fetched quote into a pure function
+const decision = decideEntry({ quote, marks, inventory, config });
+```
