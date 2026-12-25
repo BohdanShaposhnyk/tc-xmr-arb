@@ -17,6 +17,7 @@
     "@cosmjs/proto-signing": "0.39.0",
     "@cosmjs/stargate": "0.39.0",
     "@xmr-bot/protocol": "workspace:*",
-    "cosmjs-types": "0.11.0"
+    "cosmjs-types": "0.11.0",
+    "zod": "4.6.7"
   }
 }
